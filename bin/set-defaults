@@ -3,4 +3,4 @@
 # Explicitly apply the repository's macOS defaults.
 
 dotfiles_root="$(cd "$(dirname "$0")/.." && pwd -P)"
-exec /bin/sh "$dotfiles_root/macos/set-defaults.sh"
+exec /bin/sh "$dotfiles_root/macos/set-defaults.sh" "$@"
