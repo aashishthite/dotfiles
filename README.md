@@ -109,6 +109,10 @@ move its timestamped backup back to the original path. Keep Git's local
 configuration until you have confirmed the restored Git configuration works.
 The `macos/` scripts are opt-in utilities, never part of bootstrap or package
 installation. `bin/set-defaults` applies Finder list view, filename extensions,
-path/status bars, visible external drives and `~/Library`, and disables smart
-quotes/dashes. Add `--keyboard` to disable press-and-hold accents and set faster
-key repeat. Safari, AirDrop, and hot-corner settings are left untouched.
+path/status bars, visible external drives and `~/Library`, folders-first sorting,
+and current-folder searches. It keeps Spaces in a stable order and disables smart
+quotes/dashes. It also disables press-and-hold accents and sets faster key
+repeat. Screenshots use JPEG format and are saved in `~/screenshots`, which the
+script creates if needed. It restarts your SystemUIServer to reload screenshot
+preferences. Trackpads use tap to click and bottom-right corner secondary
+clicking. Safari, AirDrop, and hot-corner settings are left untouched.
