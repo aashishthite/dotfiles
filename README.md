@@ -95,8 +95,27 @@ installation; `--no-upgrade` avoids upgrading everything in the Brewfile.
 `editors/vscode-settings.json` captures portable settings from the current
 VS Code setup. It is a merge reference, not automatically linked or copied.
 Keep remote host details, extension credentials, and work-specific settings
-local. Existing iTerm2 profiles remain unmanaged; a full preferences export
-can include machine-specific or private information.
+local.
+
+`iterm2/profile.json` is a sanitized copy of the current default iTerm2 profile,
+named **Dotfiles** with its own stable GUID. It preserves fonts, colors, window
+dimensions, and terminal behavior. Custom commands, working directories,
+background images, tags, key mappings, idle codes, and other private metadata
+are excluded or cleared. Existing profiles remain untouched.
+
+To activate it explicitly, after reviewing the JSON:
+
+```sh
+mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+ln -s "$PWD/iterm2/profile.json" \
+  "$HOME/Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json"
+```
+
+Run these commands from this repository. iTerm2 automatically loads the
+**Dotfiles** profile; choose it in Profiles. This does not change your default
+profile. If `dotfiles.json` already exists, inspect it instead of overwriting it.
+Edit the JSON to update managed settings. A full preferences export can include
+machine-specific or private information; do not commit it.
 
 ## Extending and restoring
 
