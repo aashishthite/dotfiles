@@ -6,7 +6,7 @@ case "${1:-}" in
   "") ;;
   -h|--help)
     printf 'Usage: set-defaults.sh\n'
-    printf 'Apply Finder, typing, keyboard-repeat, screenshot, and trackpad preferences.\n'
+    printf 'Apply Finder, Dock, typing, keyboard-repeat, screenshot, and trackpad preferences.\n'
     exit 0
     ;;
   *)
@@ -27,6 +27,8 @@ fi
 
 # Open Finder windows in list view.
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
+# Open new Finder windows in the user's Home directory.
+defaults write com.apple.finder NewWindowTarget -string PfHm
 # Show filename extensions, including for known file types.
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 # Show the current folder's hierarchy at the bottom of Finder windows.
@@ -40,6 +42,23 @@ defaults write com.apple.finder FXDefaultSearchScope -string SCcf
 # Keep Spaces in a stable order instead of rearranging them by recent use.
 defaults write com.apple.dock mru-spaces -bool false
 
+# Position the Dock on the left edge of the screen.
+defaults write com.apple.dock orientation -string left
+# Set Dock icons to a compact 36-pixel size.
+defaults write com.apple.dock tilesize -int 36
+# Do not display recently used applications in the Dock.
+defaults write com.apple.dock show-recents -bool false
+# Disable the bouncing animation when applications launch.
+defaults write com.apple.dock launchanim -bool false
+# Minimize windows using the Scale effect instead of the Genie effect.
+defaults write com.apple.dock mineffect -string scale
+# Automatically hide the Dock when it is not in use.
+defaults write com.apple.dock autohide -bool true
+# Show the hidden Dock immediately when the pointer reaches its edge.
+defaults write com.apple.dock autohide-delay -float 0
+# Show and hide the Dock without a transition animation.
+defaults write com.apple.dock autohide-time-modifier -int 0
+
 # Show the ~/Library folder.
 chflags nohidden "$HOME/Library"
 
@@ -48,7 +67,9 @@ defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
 # Show mounted removable media on the Desktop.
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 
-# Keep typed quotes straight instead of replacing them with typographic quotes.
+# Disable automatic spelling correction while typing.
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
+# Disable smart quotes, keeping typed quotes straight.
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 # Keep typed hyphens instead of replacing them with typographic dashes.
 defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
@@ -85,5 +106,9 @@ defaults write com.apple.screencapture type -string jpg
 defaults write com.apple.screencapture location -string "$HOME/screenshots"
 # Reload screenshot preferences for the current user without restarting other users' processes.
 killall -u "$(id -un)" SystemUIServer || true
+# Restart this user's Dock to reload Dock and Spaces preferences.
+killall -u "$(id -un)" Dock || true
 
 printf 'Preferences applied. Reopen Finder windows and apps; some settings may require logging out.\n'
+printf 'In Finder > Settings > Sidebar, enable your Home folder and disable Recent Tags (if shown).\n'
+printf 'In Finder > Settings > Tags, uncheck tags you do not want in the sidebar.\n'

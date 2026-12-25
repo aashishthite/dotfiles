@@ -108,11 +108,21 @@ To restore a previous configuration, remove only the generated symlink and
 move its timestamped backup back to the original path. Keep Git's local
 configuration until you have confirmed the restored Git configuration works.
 The `macos/` scripts are opt-in utilities, never part of bootstrap or package
-installation. `bin/set-defaults` applies Finder list view, filename extensions,
+installation. `bin/set-defaults` applies Finder list view, new windows opening
+in your Home directory, filename extensions,
 path/status bars, visible external drives and `~/Library`, folders-first sorting,
-and current-folder searches. It keeps Spaces in a stable order and disables smart
-quotes/dashes. It also disables press-and-hold accents and sets faster key
-repeat. Screenshots use JPEG format and are saved in `~/screenshots`, which the
+and current-folder searches. It keeps Spaces in a stable order and disables
+automatic spelling correction and smart quotes/dashes. It also disables
+press-and-hold accents and sets faster key repeat. The Dock sits on the left
+with 36-pixel icons, the Scale minimize effect, no recent apps or launch animation, and immediate auto-hide
+without transition animations. Pinned items are preserved; remove unwanted apps
+manually via their Dock context menu. The script restarts your Dock to reload
+these preferences. Screenshots use JPEG format and are saved in `~/screenshots`, which the
 script creates if needed. It restarts your SystemUIServer to reload screenshot
 preferences. Trackpads use tap to click and bottom-right corner secondary
 clicking. Safari, AirDrop, and hot-corner settings are left untouched.
+
+Finder sidebar items remain a manual setup step: in Finder > Settings > Sidebar,
+enable your Home folder and disable Recent Tags if available. In the Tags tab,
+uncheck tags you do not want shown in the sidebar. The script prints this
+reminder rather than editing version-dependent sidebar favorites data.
