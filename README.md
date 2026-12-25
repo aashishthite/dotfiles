@@ -107,5 +107,8 @@ automatically; add only reviewed targets to `script/bootstrap`.
 To restore a previous configuration, remove only the generated symlink and
 move its timestamped backup back to the original path. Keep Git's local
 configuration until you have confirmed the restored Git configuration works.
-The `macos/` scripts are legacy opt-in utilities, never part of bootstrap or
-package installation.
+The `macos/` scripts are opt-in utilities, never part of bootstrap or package
+installation. `bin/set-defaults` applies Finder list view, filename extensions,
+path/status bars, visible external drives and `~/Library`, and disables smart
+quotes/dashes. Add `--keyboard` to disable press-and-hold accents and set faster
+key repeat. Safari, AirDrop, and hot-corner settings are left untouched.
