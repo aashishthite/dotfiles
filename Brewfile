@@ -16,4 +16,5 @@ brew 'xclip'
 
 cask 'copilot-cli'
 cask 'hiddenbar'
+cask 'iterm2'
 cask 'raycast'

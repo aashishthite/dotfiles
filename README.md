@@ -62,9 +62,11 @@ script/bootstrap --git
 ```
 
 Before linking `~/.gitconfig`, bootstrap copies the existing configuration to
-`~/.gitconfig.local`, then backs up the original. The managed Git config only
-includes that local file, preserving identity, authentication, Git LFS, and
-other preferences. If a local config already exists while the main config is
+`~/.gitconfig.local`, then backs up the original. The managed Git config records
+the current portable Git LFS settings, diff-so-fancy pager and interactive diff
+filter, and requires an explicitly configured
+identity. It includes the local file last, preserving identity, authentication,
+private paths, and other overrides. If a local config already exists while the main config is
 not linked, bootstrap refuses to overwrite it. Merge your settings manually
 and link `git/gitconfig.symlink` only after backing up the main config.
 Global Git ignore files are left untouched.
@@ -95,8 +97,27 @@ installation; `--no-upgrade` avoids upgrading everything in the Brewfile.
 `editors/vscode-settings.json` captures portable settings from the current
 VS Code setup. It is a merge reference, not automatically linked or copied.
 Keep remote host details, extension credentials, and work-specific settings
-local. Existing iTerm2 profiles remain unmanaged; a full preferences export
-can include machine-specific or private information.
+local.
+
+`iterm2/profile.json` is a sanitized copy of the current default iTerm2 profile,
+named **Dotfiles** with its own stable GUID. It preserves fonts, colors, window
+dimensions, and terminal behavior. Custom commands, working directories,
+background images, tags, key mappings, idle codes, and other private metadata
+are excluded or cleared. Existing profiles remain untouched.
+
+To activate it explicitly, after reviewing the JSON:
+
+```sh
+mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+ln -s "$PWD/iterm2/profile.json" \
+  "$HOME/Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json"
+```
+
+Run these commands from this repository. iTerm2 automatically loads the
+**Dotfiles** profile; choose it in Profiles. This does not change your default
+profile. If `dotfiles.json` already exists, inspect it instead of overwriting it.
+Edit the JSON to update managed settings. A full preferences export can include
+machine-specific or private information; do not commit it.
 
 ## Extending and restoring
 
