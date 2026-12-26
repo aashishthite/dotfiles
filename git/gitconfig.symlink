@@ -1,3 +1,11 @@
+# Format paged diffs with diff-so-fancy while retaining ANSI colors.
+[core]
+        pager = diff-so-fancy | less --tabs=4 -RFX
+        excludesFile = ~/.gitignore
+# Format interactive staging diffs without changing patch line counts.
+[interactive]
+        diffFilter = diff-so-fancy --patch
+
 # Require an explicitly configured identity rather than guessing one.
 [user]
         useConfigOnly = true

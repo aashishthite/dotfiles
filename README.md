@@ -63,7 +63,8 @@ script/bootstrap --git
 
 Before linking `~/.gitconfig`, bootstrap copies the existing configuration to
 `~/.gitconfig.local`, then backs up the original. The managed Git config records
-the current portable Git LFS settings and requires an explicitly configured
+the current portable Git LFS settings, diff-so-fancy pager and interactive diff
+filter, and requires an explicitly configured
 identity. It includes the local file last, preserving identity, authentication,
 private paths, and other overrides. If a local config already exists while the main config is
 not linked, bootstrap refuses to overwrite it. Merge your settings manually
