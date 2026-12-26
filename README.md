@@ -62,9 +62,10 @@ script/bootstrap --git
 ```
 
 Before linking `~/.gitconfig`, bootstrap copies the existing configuration to
-`~/.gitconfig.local`, then backs up the original. The managed Git config only
-includes that local file, preserving identity, authentication, Git LFS, and
-other preferences. If a local config already exists while the main config is
+`~/.gitconfig.local`, then backs up the original. The managed Git config records
+the current portable Git LFS settings and requires an explicitly configured
+identity. It includes the local file last, preserving identity, authentication,
+private paths, and other overrides. If a local config already exists while the main config is
 not linked, bootstrap refuses to overwrite it. Merge your settings manually
 and link `git/gitconfig.symlink` only after backing up the main config.
 Global Git ignore files are left untouched.
