@@ -6,11 +6,12 @@ ZSH_THEME="agnoster"
 plugins=(git aliases common-aliases command-not-found history jira sublime gradle python jsontools thefuck)
 
 typeset -U path fpath
+path=("$HOME/.local/bin" "$DOTFILES_ROOT/bin" $path /usr/local/bin /usr/local/sbin)
 fpath=("$DOTFILES_ROOT/functions" $fpath)
 
-# Only these topics extend Oh My Zsh; the upstream prompt and aliases stay inactive.
+# Only these topics extend Oh My Zsh.
 typeset -a dotfiles_topics config_files
-dotfiles_topics=(homebrew editors node shell)
+dotfiles_topics=(homebrew editors)
 config_files=()
 for topic in "${dotfiles_topics[@]}"; do
   config_files+=("$DOTFILES_ROOT/$topic"/*.zsh(N))

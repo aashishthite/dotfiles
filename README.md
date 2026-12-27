@@ -1,6 +1,6 @@
 # Dotfiles
 
-Configuration for a macOS setup using Oh My Zsh (Agnoster), Volta, Vim/Neovim,
+Configuration for a macOS setup using Oh My Zsh (Agnoster), Vim/Neovim,
 iTerm2, and VS Code. Based on [Holman's dotfiles](https://github.com/holman/dotfiles).
 
 ## How it works
@@ -9,11 +9,10 @@ iTerm2, and VS Code. Based on [Holman's dotfiles](https://github.com/holman/dotf
 repository's actual location as `$DOTFILES_ROOT`; `$ZSH` belongs to Oh My Zsh.
 The repository can stay at `~/dotfiles` and does not require `~/.dotfiles`.
 
-The shell loads `path.zsh` first from the `homebrew`, `editors`, `node`, and
-`shell` topics, initializes the existing Oh My Zsh installation, then loads the
+The shell loads `path.zsh` first from the `homebrew` and `editors` topics,
+initializes the existing Oh My Zsh installation, then loads the
 remaining topic files and any `completion.zsh` files. Repo commands in `bin/`
-are added to PATH. The upstream prompt, Git aliases, Ruby, Yarn, and other
-legacy topics are retained but are not loaded.
+are added to PATH. Oh My Zsh manages the prompt, aliases, and standard completions.
 
 | Component | How it works |
 |---|---|
@@ -25,7 +24,7 @@ legacy topics are retained but are not loaded.
 | `~/.localrc` | Optional private environment settings and overrides, sourced last after the repo's shell files. |
 
 The shell preserves the Agnoster theme and current Oh My Zsh plugin list. It
-adds Volta, direnv, and fzf integration when available, and uses Neovim locally
+uses Neovim locally
 (if installed) or Vim over SSH. Oh My Zsh and its plugins must already be
 installed and reviewed; these scripts never download them.
 
